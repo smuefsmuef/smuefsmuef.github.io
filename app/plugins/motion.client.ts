@@ -19,10 +19,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     gsap.ticker.lagSmoothing(0)
   }
 
-  // New page: start at the top and let ScrollTrigger re-measure
+  // New page: start at the top (or at #anchor, e.g. /#contact) and let ScrollTrigger re-measure
   nuxtApp.hook('page:finish', () => {
     lenis?.scrollTo(0, { immediate: true, force: true })
     requestAnimationFrame(() => ScrollTrigger.refresh())
+    const hash = window.location.hash
+    if (hash.length > 1) {
+      // Wait until sections have set up their pins (they wait for fonts), then jump
+      setTimeout(() => {
+        ScrollTrigger.refresh()
+        const el = document.querySelector(decodeURIComponent(hash))
+        if (!el) return
+        if (lenis) lenis.scrollTo(el as HTMLElement, { immediate: true, force: true })
+        else el.scrollIntoView()
+      }, 450)
+    }
   })
   window.addEventListener('load', () => ScrollTrigger.refresh())
 

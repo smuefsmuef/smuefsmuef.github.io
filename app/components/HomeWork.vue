@@ -42,7 +42,7 @@ onBeforeUnmount(() => ctx?.revert())
     <span class="label absolute left-6 top-8 z-10 sm:left-10">(Selected work — keep scrolling)</span>
     <div ref="rail" class="flex w-max items-center gap-[4vw] px-6 sm:px-10" :class="pinned ? 'h-full' : 'pt-10'">
       <div class="w-[70vw] shrink-0 sm:w-[min(40vw,460px)]">
-        <h2 id="work-heading" class="disp text-[clamp(2.6rem,6vw,6rem)]">Things I <span class="text-[var(--color-brand-teal)]">made</span>, wrote &amp; led.</h2>
+        <h2 id="work-heading" class="disp text-[clamp(2.6rem,6vw,6rem)]">Things I <span class="text-[var(--color-brand-teal)]">made</span>, led &amp; wrote about.</h2>
         <NuxtLink to="/projects" class="underline-fade mt-6 inline-block text-sm font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]" data-cursor="All">
           See all projects →
         </NuxtLink>

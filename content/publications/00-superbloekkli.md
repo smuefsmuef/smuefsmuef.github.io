@@ -6,6 +6,6 @@ type: blogpost
 org: "Liip"
 image: "/images/projects/superbloekkli.jpg"
 extraCategories: ["pm"]
-description: "2026 - Superblökkli erweitert den Open-Source-Editor blökkli für Drupal um einen KI-Agenten, entwickelt für den Relaunch der Website der Stadt Winterthur. Der Agent entwirft, strukturiert, übersetzt und prüft Inhalte als Vorschläge, die Redaktor:innen annehmen oder verwerfen."
+description: "2026 - Superblökkli extends blökkli, the open-source editor for Drupal, with an AI agent, built for the relaunch of the City of Winterthur website. The agent drafts, structures, translates and reviews content as suggestions that editors can accept or reject. Article in German."
 link: "https://www.liip.ch/de/blog/ki-gestuetzte-redaktion-mit-superbloekkli"
 ---

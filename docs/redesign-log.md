@@ -119,3 +119,8 @@ Gemeinsam: Hero zeigt Rolle («Product Owner · Project Lead · Zurich»), Kerna
 - Skill «Developer Experience & Team Health» ergänzt; yappi und Polybau zusätzlich unter PM & Leadership (extraCategories auch für Projekte).
 - Gendern mit Doppelpunkt statt Stern (Redaktor:innen, User:innen).
 - Sicherheits-Härtung: rel=noopener bei allen externen Links; ausgeblendete Projekte nach content/_hidden/ verschoben (nicht mehr im Build/Payload/sql_dump); GitHub Actions auf Commit-Hashes gepinnt; Dependabot (npm + Actions, wöchentlich, gruppiert). npm audit: 12 Build-Zeit-Lücken (tar/zod/minimatch) warten auf Upstream-Fix.
+- Nav: Name oben links und «Home» scrollen auf der Startseite sanft nach oben (vorher: nichts passierte), sonst Navigation zur Startseite.
+- Hero-Button «Experience» führt jetzt auf /experience (statt zum Abschnitt auf der Startseite).
+- Projekt-Überschrift Startseite: «Things I made, led & wrote about.»
+- Zusammenfassungen Polybau + Superblökkli auf Englisch (Titel bleiben deutsch, Hinweis «Article in German»).
+- Nav: «Home» entfernt (Name oben links = Home); Link «Contact» → Kontakt-Abschnitt der Startseite (/#contact), auch von Unterseiten; Motion-Plugin springt bei #anchor zum Abschnitt.
