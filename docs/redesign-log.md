@@ -118,3 +118,4 @@ Gemeinsam: Hero zeigt Rolle («Product Owner · Project Lead · Zurich»), Kerna
 - Superblökkli: eigenes Bild (Ausschnitt der neuen stadt.winterthur.ch-Startseite, 16:10 wie die Karten, ganzes Suchfeld + Schnelllinks); Winterthur behält das Teaser-Bild.
 - Skill «Developer Experience & Team Health» ergänzt; yappi und Polybau zusätzlich unter PM & Leadership (extraCategories auch für Projekte).
 - Gendern mit Doppelpunkt statt Stern (Redaktor:innen, User:innen).
+- Sicherheits-Härtung: rel=noopener bei allen externen Links; ausgeblendete Projekte nach content/_hidden/ verschoben (nicht mehr im Build/Payload/sql_dump); GitHub Actions auf Commit-Hashes gepinnt; Dependabot (npm + Actions, wöchentlich, gruppiert). npm audit: 12 Build-Zeit-Lücken (tar/zod/minimatch) warten auf Upstream-Fix.
