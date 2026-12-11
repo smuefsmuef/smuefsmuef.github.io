@@ -1,4 +1,5 @@
 ---
+hidden: true
 title: Redesign Project Database
 image: /images/projects/redesign-project-database.jpg
 description: 2021 - FHNW UI/UX Design Class. Facilitating collaboration between the Art and CS Departments.

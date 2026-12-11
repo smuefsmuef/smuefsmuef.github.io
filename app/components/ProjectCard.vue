@@ -1,47 +1,31 @@
 <script setup lang="ts">
-import { categoryMeta } from '~/utils/categoryMeta'
-
-const props = defineProps<{
-  project: {
-    title: string
-    image?: string
-    description: string
-    tools: string
-    categories: Array<'dev' | 'design' | 'pm' | 'writing'>
-    link?: string
-  }
+// Large highlight card, same anatomy as the cards in the home page rail (HomeWork.vue)
+defineProps<{
+  item: { title: string, image?: string, label: string, text: string, year: string, link?: string }
+  wide?: boolean // full-width lead card: flatter image
 }>()
-
-const badges = computed(() => props.project.categories.map((category) => categoryMeta[category]))
 </script>
 
 <template>
   <component
-    :is="project.link ? 'a' : 'div'"
-    :href="project.link"
-    :target="project.link ? '_blank' : undefined"
-    :rel="project.link ? 'noopener noreferrer' : undefined"
-    class="flex flex-col overflow-hidden rounded-lg bg-[var(--color-surface)] shadow-[0_1px_2px_var(--shadow)] transition hover:-translate-y-1 hover:shadow-[0_12px_28px_-6px_color-mix(in_srgb,var(--color-grad-b)_40%,var(--shadow))]"
+    :is="item.link ? 'a' : 'div'"
+    :href="item.link"
+    :target="item.link ? '_blank' : undefined"
+    :rel="item.link ? 'noopener noreferrer' : undefined"
+    class="pc group block"
+    :data-cursor="item.link ? 'View' : undefined"
   >
-    <div class="flex h-48 w-full items-center justify-center bg-[var(--color-tag)]">
-      <img v-if="project.image" :src="project.image" :alt="project.title" class="h-full w-full object-cover" />
-      <Icon v-else :name="badges[0].icon" class="h-12 w-12 text-[var(--color-tag-ink)]" aria-hidden="true" />
-    </div>
-    <div class="flex flex-1 flex-col p-5">
-      <div class="flex flex-wrap items-center gap-2">
-        <h3 class="text-lg font-semibold text-[var(--color-ink)]">{{ project.title }}</h3>
-        <span
-          v-for="badge in badges"
-          :key="badge.label"
-          class="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.55rem] font-semibold"
-          :class="badge.badgeClass"
-        >
-          <Icon :name="badge.icon" class="h-2 w-2" />
-          {{ badge.label }}
-        </span>
+    <div class="card-img overflow-hidden rounded-[3px] bg-[var(--color-tag)]" :class="wide ? 'aspect-[16/10] sm:aspect-[21/9]' : 'aspect-[16/10]'">
+      <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy" class="h-full w-full object-cover">
+      <div v-else class="flex h-full w-full flex-col justify-between bg-[var(--color-accent)] p-[5%] text-[var(--color-on-accent)]">
+        <span class="label !text-[var(--color-on-accent)]">{{ item.label }}</span>
+        <span class="disp text-[clamp(2rem,4vw,3.6rem)]">{{ item.title }}</span>
       </div>
-      <p class="mt-2 flex-1 text-sm text-[var(--color-ink-muted)]">{{ project.description }}</p>
-      <p class="mt-4 font-mono text-xs uppercase tracking-wide text-[var(--color-brand-teal)]">{{ project.tools }}</p>
     </div>
+    <span class="label mt-4 block">{{ item.label }}<template v-if="item.year"> · {{ item.year }}</template></span>
+    <h3 class="disp mt-3 text-[clamp(1.6rem,3vw,2.6rem)] transition-colors group-hover:text-[var(--color-brand-teal)]">
+      {{ item.title }}<span v-if="item.link" class="ml-2 inline-block text-[0.6em] align-[0.2em] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true">↗</span>
+    </h3>
+    <p class="mt-1.5 max-w-[56ch] leading-normal text-[var(--color-ink-muted)]">{{ item.text }}</p>
   </component>
 </template>

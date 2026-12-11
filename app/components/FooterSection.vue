@@ -3,9 +3,8 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-[var(--color-line)] bg-[var(--color-bg)] py-8 text-center text-[var(--color-ink-muted)]">
-    <div class="mx-auto max-w-6xl px-6 sm:px-10">
-      <p class="font-mono text-xs tracking-wide text-[var(--color-ink-muted)]">© {{ year }} Petra Kohler</p>
-    </div>
+  <footer class="flex flex-wrap justify-between gap-2 border-t border-[var(--color-line)] px-6 py-6 sm:px-10">
+    <p class="label">© {{ year }} Petra Kohler</p>
+    <p class="label">Zurich, CH</p>
   </footer>
 </template>

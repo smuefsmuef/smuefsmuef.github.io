@@ -12,6 +12,7 @@ export default defineContentConfig({
         dateStart: z.string(),
         dateEnd: z.string().optional(),
         current: z.boolean().optional(),
+        secondary: z.boolean().optional(), // side role: listed on /experience, not on the home page
         location: z.string().optional(),
         summary: z.string(),
         highlights: z.array(z.string()).optional(),
@@ -39,6 +40,8 @@ export default defineContentConfig({
         title: z.string(),
         venue: z.string(),
         type: z.enum(['publication', 'blogpost']).default('publication'),
+        date: z.string().optional(),
+        org: z.string().optional(), // where the work was done, shown as a tag (e.g. Liip)
         description: z.string().optional(),
         image: z.string().optional(),
         extraCategories: z.array(z.enum(['pm', 'dev', 'design'])).optional(),
@@ -54,6 +57,10 @@ export default defineContentConfig({
         description: z.string(),
         tools: z.string(),
         category: z.enum(['dev', 'design', 'pm']),
+        extraCategories: z.array(z.enum(['pm', 'dev', 'design'])).optional(), // also shown under these filters
+        date: z.string().optional(),
+        org: z.string().optional(), // where the work was done, shown as a tag (e.g. Liip)
+        hidden: z.boolean().optional(), // true = kept in the repo but not shown on the site
         link: z.string().url().optional(),
       }),
     }),
