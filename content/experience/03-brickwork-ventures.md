@@ -1,5 +1,5 @@
 ---
-role: "Software Developer & Project Lead"
+role: "Product Owner, Project Lead & Software Developer"
 organization: "Brickwork Ventures GmbH, Winterthur"
 categories: [pm, dev]
 dateStart: "2013-03"

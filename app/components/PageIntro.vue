@@ -11,12 +11,11 @@ withDefaults(
 
 <template>
   <div class="relative">
-    <SectionGlow corner="tl" />
     <PetroglyphMotif variant="dots-a" />
-    <div class="relative z-10 max-w-2xl">
-      <p class="eyebrow mb-3">{{ eyebrow }}</p>
-      <component :is="level" class="gradient-heading text-4xl sm:text-5xl lg:text-6xl">{{ title }}</component>
-      <p class="mt-5 text-xl text-[var(--color-ink-muted)]">
+    <div class="relative z-10">
+      <p class="label mb-4">({{ eyebrow }})</p>
+      <component :is="level" v-if="title" class="disp text-[clamp(3.6rem,11vw,9rem)]">{{ title }}</component>
+      <p v-if="$slots.default" class="serif mt-6 max-w-[34ch] text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.15]">
         <slot />
       </p>
     </div>

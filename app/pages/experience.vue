@@ -6,13 +6,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl px-6 py-14 sm:px-10">
-<!--     <PageIntro eyebrow="Track record" title="">
-      A track record of leading and building software projects — from product ownership and
-      Scrum leadership to hands-on development.
-    </PageIntro> -->
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10">
+    <PageIntro eyebrow="Track record" title="Experience" />
 
-    <div>
+    <div class="mt-16">
       <CredentialsSection />
     </div>
 

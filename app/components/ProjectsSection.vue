@@ -7,30 +7,33 @@ const { data: publications } = await useAsyncData('publications-as-projects', ()
 const allItems = computed(() => {
   const projectItems = (projects.value ?? []).map((p) => ({ ...p, categories: [p.category] }))
 
-  const writingItems = (publications.value ?? []).map((pub) => ({
+  // Newest blog posts first
+  const sortedPublications = [...(publications.value ?? [])].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+  const writingItems = sortedPublications.map((pub) => ({
     id: pub.id,
     title: pub.title,
     image: pub.image,
     description: pub.description ?? pub.venue,
     tools: pub.type === 'blogpost' ? 'Blog Post' : 'Publication',
     categories: ['writing' as const, ...(pub.extraCategories ?? [])],
+    date: pub.date,
+    org: pub.org,
     link: pub.link,
   }))
 
-  const polybau = writingItems.find((item) => item.title.includes('Polybau'))
-  const madrano = writingItems.find((item) => item.title.includes('Airolo-Madrano'))
-
-  const combined = polybau ? [polybau, ...projectItems] : [...projectItems]
-  if (madrano) {
-    combined.push(madrano)
-  }
-  return combined
+  // Order: professional work (client projects + blog posts, newest first) → other projects → academic publications
+  const clientProjects = projectItems.filter((item) => item.category === 'pm')
+  const otherProjects = projectItems.filter((item) => item.category !== 'pm')
+  const blogPosts = writingItems.filter((item) => item.tools === 'Blog Post')
+  const otherPublications = writingItems.filter((item) => item.tools !== 'Blog Post')
+  const professional = [...clientProjects, ...blogPosts].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+  return [...professional, ...otherProjects, ...otherPublications]
 })
 
 const activeCategory = ref<'dev' | 'design' | 'pm' | 'writing' | null>(null)
 
 const availableCategories = computed(() => {
-  return (['dev', 'design', 'pm', 'writing'] as const)
+  return (['pm', 'writing', 'dev', 'design'] as const)
     .filter((key) => allItems.value.some((p) => p.categories.includes(key)))
     .map((key) => ({ key, meta: categoryMeta[key] }))
 })

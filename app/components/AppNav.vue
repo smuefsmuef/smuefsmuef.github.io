@@ -1,5 +1,12 @@
 <script setup lang="ts">
 const open = ref(false)
+const route = useRoute()
+const scrolled = ref(false)
+// On the home page the bar floats transparent over the dark hero until you scroll
+const overHero = computed(() => route.path === '/' && !scrolled.value && !open.value)
+function onScroll() {
+  scrolled.value = window.scrollY > window.innerHeight * 0.75
+}
 const toggleRef = useTemplateRef('toggleRef')
 const firstMobileLinkRef = useTemplateRef('firstMobileLinkRef')
 
@@ -27,16 +34,24 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onUnmounted(() => document.removeEventListener('keydown', onKeydown))
+onMounted(() => {
+  document.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onUnmounted(() => {
+  document.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>
   <nav
-    class="sticky top-0 z-40 border-b border-[var(--color-line)] bg-[var(--color-bg)]/85 backdrop-blur-md after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-[linear-gradient(90deg,transparent,var(--color-grad-a)_30%,var(--color-grad-b)_70%,transparent)] after:opacity-60"
+    class="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
+    :class="overHero ? 'nav-hero border-b border-transparent' : 'border-b border-[var(--color-line)] bg-[var(--color-bg)]/85 backdrop-blur-md'"
   >
-    <div class="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-      <NuxtLink to="/" class="font-mono text-sm tracking-wide text-[var(--color-ink)]" @click="close">petra kohler</NuxtLink>
+    <div class="relative flex items-center justify-between px-6 py-5 sm:px-10">
+      <NuxtLink to="/" class="label !text-[var(--color-ink)]" @click="close">Petra Kohler</NuxtLink>
 
       <div class="flex items-center gap-3 sm:hidden">
         <ThemeToggle />
@@ -59,7 +74,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         <li v-for="link in links" :key="link.to">
           <NuxtLink
             :to="link.to"
-            class="underline-fade text-[var(--color-ink-muted)] transition hover:text-[var(--color-ink)]"
+            class="label underline-fade transition hover:!text-[var(--color-ink)]"
           >
             {{ link.label }}
           </NuxtLink>
@@ -89,3 +104,8 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
     </ul>
   </nav>
 </template>
+
+<style scoped>
+/* Light text while the bar sits over the dark hero photo */
+.nav-hero { --color-ink: #f6f3ef; --color-ink-muted: #d6d3c4; --color-surface: rgba(255, 255, 255, 0.08); --color-line: rgba(246, 243, 239, 0.35); }
+</style>
