@@ -1,5 +1,3 @@
-import { categoryMeta } from '~/utils/categoryMeta'
-
 // The projects shown on the home page (in this order), merged from projects + publications.
 const featuredTitles = [
   'KI-gestützte Redaktion mit Superblökkli',
@@ -34,7 +32,7 @@ export async function useFeaturedProjects() {
       .filter((item): item is NonNullable<typeof item> => Boolean(item))
       .map((item) => ({
         ...item,
-        label: [item.org, ...item.categories.map((c) => categoryMeta[c as keyof typeof categoryMeta]?.label ?? c)].filter(Boolean).join(' · '),
+        label: projectLabel(item.org, item.categories),
       }))
   })
 }

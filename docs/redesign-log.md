@@ -124,3 +124,4 @@ Gemeinsam: Hero zeigt Rolle («Product Owner · Project Lead · Zurich»), Kerna
 - Projekt-Überschrift Startseite: «Things I made, led & wrote about.»
 - Zusammenfassungen Polybau + Superblökkli auf Englisch (Titel bleiben deutsch, Hinweis «Article in German»).
 - Nav: «Home» entfernt (Name oben links = Home); Link «Contact» → Kontakt-Abschnitt der Startseite (/#contact), auch von Unterseiten; Motion-Plugin springt bei #anchor zum Abschnitt.
+- /projects im neuen Stil («Mix: Highlights + Index»): Titel-Reveal (SplitText), Filter im Label-Stil mit Zählern, 3 Highlight-Karten (Winterthur breit, Superblökkli, Optibrick), Index mit Nummer/Display-Titel/Meta/Jahr und schwebendem Vorschaubild am Cursor (nur Maus), Thumbnails auf Mobile, Scroll-Reveals. PageIntro ohne Felszeichnung (auch /experience).
