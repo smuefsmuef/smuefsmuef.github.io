@@ -9,10 +9,13 @@ export default defineAppConfig({
     'Product Ownership',
     'Project Leadership',
     'Scrum & Agile Coaching',
+    'Developer Experience & Team Health',
     'Requirements Engineering',
     'Drupal CMS',
     'Stakeholder Management',
     'Vue.js & React',
     'Apprentice Training & Coaching',
+    'Workshop Facilitation',
+    'Open Source',
   ],
 })

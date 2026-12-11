@@ -50,7 +50,7 @@ const badges = computed(() => props.item.categories.map((category) => categoryMe
 
       <h3 class="mt-2 text-lg font-semibold text-brand-teal">{{ item.role }}</h3>
       <p class="text-sm font-medium text-[var(--color-ink)]">
-        <a v-if="item.link" :href="item.link" target="_blank" class="underline decoration-brand-teal/40 underline-offset-2 hover:decoration-brand-teal">{{ item.organization }}</a>
+        <a v-if="item.link" :href="item.link" target="_blank" rel="noopener noreferrer" class="underline decoration-brand-teal/40 underline-offset-2 hover:decoration-brand-teal">{{ item.organization }}</a>
         <span v-else>{{ item.organization }}</span>
       </p>
 
@@ -64,6 +64,7 @@ const badges = computed(() => props.item.categories.map((category) => categoryMe
         <a
           :href="item.relatedLink.url"
           target="_blank"
+          rel="noopener noreferrer"
           class="underline-fade text-sm font-medium text-brand-teal"
         >
           {{ item.relatedLink.label }} →

@@ -1,4 +1,5 @@
 ---
+hidden: true
 title: Icon Design
 image: /images/projects/icon-design.jpg
 description: 2021 - FHNW Design Theory. Creating meaningful icons for IT programs.

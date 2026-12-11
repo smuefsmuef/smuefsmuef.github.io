@@ -6,9 +6,9 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="mx-auto max-w-3xl px-6 py-14 sm:px-10">
-    <PageIntro eyebrow="Selected work" title="">
-      A selection of work, from university projects to personal experiments.
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10">
+    <PageIntro eyebrow="Selected work" title="Projects">
+      Projects, articles and studies from recent years.
     </PageIntro>
 
     <div class="mt-14">

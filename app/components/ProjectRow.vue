@@ -9,10 +9,11 @@ const props = defineProps<{
     tools: string
     categories: Array<'dev' | 'design' | 'pm' | 'writing'>
     link?: string
+    org?: string
   }
 }>()
 
-const tags = computed(() => props.project.tools.split(',').map((tool) => tool.trim()).filter(Boolean))
+const tags = computed(() => [props.project.org, ...props.project.tools.split(',').map((tool) => tool.trim())].filter((tag): tag is string => Boolean(tag)))
 const visibleTags = computed(() => tags.value.slice(0, 3))
 const extraCount = computed(() => Math.max(0, tags.value.length - 3))
 const badges = computed(() => props.project.categories.map((category) => categoryMeta[category]))
