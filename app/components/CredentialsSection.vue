@@ -19,20 +19,20 @@ onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <template>
-  <section ref="root" aria-label="Certifications and skills" class="grid gap-x-[6vw] gap-y-14 border-y border-[var(--color-line)] py-12 lg:grid-cols-[1.3fr_1fr]">
+  <section ref="root" aria-label="Certifications and skills" class="grid gap-x-[6vw] gap-y-10 border-y border-[var(--color-line)] py-10 lg:grid-cols-2">
     <div>
       <h2 class="label mb-4">(Certifications &amp; Education)</h2>
-      <ul>
+      <ul class="border-t border-[var(--color-line)] pt-1">
         <li
           v-for="cert in certifications"
           :key="cert.id"
-          class="cr flex items-baseline justify-between gap-6 border-t border-[var(--color-line)] py-4"
+          class="cr flex items-baseline justify-between gap-4 border-b border-[var(--color-line)] py-2.5 last:border-none"
         >
-          <div class="min-w-0">
-            <p class="disp text-[clamp(1.3rem,2vw,1.8rem)]">{{ cert.title }}</p>
-            <p class="label mt-1.5">{{ cert.issuer }}</p>
-          </div>
-          <span class="shrink-0 whitespace-nowrap font-mono text-xs text-[var(--color-ink-muted)]">{{ cert.date }}</span>
+          <p class="min-w-0 text-sm">
+            <span class="font-medium text-[var(--color-ink)]">{{ cert.title }}</span>
+            <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--color-ink-muted)]"> · {{ cert.issuer }}</span>
+          </p>
+          <span class="shrink-0 whitespace-nowrap font-mono text-[0.68rem] text-[var(--color-ink-muted)]">{{ cert.date }}</span>
         </li>
       </ul>
     </div>
