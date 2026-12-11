@@ -31,7 +31,7 @@ onBeforeUnmount(() => ctx?.revert())
       <h1 class="hero-name disp my-4 text-[clamp(4.6rem,14vw,15rem)]">Petra Kohler</h1>
       <div class="hero-ctas flex flex-wrap gap-3">
         <a href="#work" class="btn" data-cursor="Go" @click="go($event, '#work')">See projects →</a>
-        <a href="#experience" class="btn-ghost border-[#f6f3ef]/50" data-cursor="Go" @click="go($event, '#experience')">Experience</a>
+        <NuxtLink to="/experience" class="btn-ghost border-[#f6f3ef]/50" data-cursor="Go">Experience</NuxtLink>
       </div>
     </div>
   </header>
