@@ -5,7 +5,7 @@ const { data: projects } = await useAsyncData('projects', () => queryCollection(
 const { data: publications } = await useAsyncData('publications-as-projects', () => queryCollection('publications').order('id', 'ASC').all())
 
 const allItems = computed(() => {
-  const projectItems = (projects.value ?? []).map((p) => ({ ...p, categories: [p.category] }))
+  const projectItems = (projects.value ?? []).filter((p) => !p.hidden).map((p) => ({ ...p, categories: [p.category, ...(p.extraCategories ?? [])] }))
 
   // Newest blog posts first
   const sortedPublications = [...(publications.value ?? [])].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))

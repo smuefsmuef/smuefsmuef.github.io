@@ -108,3 +108,13 @@ Gemeinsam: Hero zeigt Rolle («Product Owner · Project Lead · Zurich»), Kerna
 - Reihenfolge: berufliche Einträge (Kundenprojekte + Blogposts) nach Datum, neuste zuerst → Superblökkli, Winterthur, Polybau. Winterthur-Bild: Liip-Teaser (mit Freigabe heruntergeladen, 1200×630, 115 KB, keine Metadaten) → public/images/projects/stadt-winterthur.jpg.
 - Superblökkli nutzt dasselbe Bild wie der Relaunch Winterthur.
 - Feld «org» ergänzt; Liip-Tag bei Superblökkli, Polybau, Relaunch Winterthur.
+- Hero: Spotlight-Effekt, Kreis mit scharfer Kante zeigt die Steine in Farbe um den Mauszeiger (nur Maus, nicht bei Reduced Motion), max. 100 px Radius.
+- Hero-Foto jetzt 1500×2000, Qualität 82 (vorher 1125×1500, Q62 → unscharf). Für Retina besser: Original in voller Auflösung (≥ 3000 px).
+- Farbkreis-Effekt wieder entfernt; Cursor-Punkt bleibt.
+- Projekte ausgeblendet (hidden: true): I need coffee, SRL App, Redesign Project Database, Icon Design.
+- Madrano-Publikation: Screenshot des Buchcovers (Chronos Verlag) als Bild. Projects-Untertitel: «Projects, articles and studies from recent years.»
+- Skills ergänzt: Workshop Facilitation, Open Source.
+- Projekt «Optibrick» (Brickwork Ventures, PO Cloud-Version + Co-Lead Mobile-App-Konzept) mit Petras eigenem Screenshot ergänzt.
+- Superblökkli: eigenes Bild (Ausschnitt der neuen stadt.winterthur.ch-Startseite, 16:10 wie die Karten, ganzes Suchfeld + Schnelllinks); Winterthur behält das Teaser-Bild.
+- Skill «Developer Experience & Team Health» ergänzt; yappi und Polybau zusätzlich unter PM & Leadership (extraCategories auch für Projekte).
+- Gendern mit Doppelpunkt statt Stern (Redaktor:innen, User:innen).

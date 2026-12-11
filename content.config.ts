@@ -57,8 +57,10 @@ export default defineContentConfig({
         description: z.string(),
         tools: z.string(),
         category: z.enum(['dev', 'design', 'pm']),
+        extraCategories: z.array(z.enum(['pm', 'dev', 'design'])).optional(), // also shown under these filters
         date: z.string().optional(),
         org: z.string().optional(), // where the work was done, shown as a tag (e.g. Liip)
+        hidden: z.boolean().optional(), // true = kept in the repo but not shown on the site
         link: z.string().url().optional(),
       }),
     }),

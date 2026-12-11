@@ -16,7 +16,7 @@ export async function useFeaturedProjects() {
   const [{ data: projects }, { data: publications }] = await Promise.all([projectsReq, publicationsReq])
 
   return computed(() => {
-    const projectItems = (projects.value ?? []).map((p) => ({ ...p, categories: [p.category] as string[] }))
+    const projectItems = (projects.value ?? []).map((p) => ({ ...p, categories: [p.category, ...(p.extraCategories ?? [])] as string[] }))
     const writingItems = (publications.value ?? []).map((pub) => ({
       id: pub.id,
       title: pub.title,

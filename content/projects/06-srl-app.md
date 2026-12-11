@@ -1,4 +1,5 @@
 ---
+hidden: true
 title: SRL App
 image: /images/projects/srl-app.jpg
 description: 2022 - FHNW Team (3) Project. Prototype for a self-regulated-learning application.
