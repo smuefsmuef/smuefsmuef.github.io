@@ -2,10 +2,7 @@
 const { data: allExperience } = await useAsyncData('experience-home', () => queryCollection('experience').order('dateStart', 'DESC').all())
 const items = computed(() => (allExperience.value ?? []).filter((item) => item.categories.includes('pm') && !item.secondary).slice(0, 2))
 
-function formatDate(value: string) {
-  const [year, month] = value.split('-').map(Number)
-  return new Date(year, month - 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
-}
+const formatDate = formatMonth
 
 const { $motion } = useNuxtApp()
 const root = useTemplateRef<HTMLElement>('root')
