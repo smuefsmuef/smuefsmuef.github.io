@@ -8,7 +8,7 @@ useSeoMeta({
 <template>
   <div class="px-6 pb-[10vh] pt-14 sm:px-10">
     <PageIntro eyebrow="Track record" title="Experience">
-      Since 2013 building digital products — first in code, now as Product Owner.
+      Since 2013 building digital products.
     </PageIntro>
 
     <div class="mt-16">

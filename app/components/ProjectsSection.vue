@@ -58,8 +58,6 @@ const highlights = computed(() =>
 )
 const indexItems = computed(() => filtered.value.filter((item) => !highlightTitles.includes(item.title)))
 
-// Floating preview image for the index (desktop with a mouse only)
-const preview = ref<string | null>(null)
 
 // --- Motion ---------------------------------------------------------------
 const { $motion } = useNuxtApp()
@@ -87,7 +85,6 @@ onMounted(async () => {
 function setCategory(category: Category | null) {
   if (category === activeCategory.value) return
   activeCategory.value = category
-  preview.value = null
   if (!ctx) return
   // Re-run a short staggered entrance for the filtered set
   nextTick(() => {
@@ -140,11 +137,8 @@ onBeforeUnmount(() => ctx?.revert())
           :key="item.id"
           :item="item"
           :number="highlights.length + i + 1"
-          @preview="preview = $event"
         />
       </ul>
     </section>
-
-    <ProjectHoverPreview :image="preview" />
   </div>
 </template>

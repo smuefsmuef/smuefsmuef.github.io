@@ -13,6 +13,7 @@ export default defineContentConfig({
         dateEnd: z.string().optional(),
         current: z.boolean().optional(),
         secondary: z.boolean().optional(), // side role: listed on /experience, not on the home page
+        tag: z.string().optional(), // label for a secondary entry, default "Alongside"
         location: z.string().optional(),
         summary: z.string(),
         highlights: z.array(z.string()).optional(),
