@@ -5,9 +5,10 @@ const { data: projectCount } = await useAsyncData('projects-count', async () => 
   return projects.filter((p) => !p.hidden).length + publications.length
 })
 
-useSeoMeta({
+usePageSeo({
   title: 'Projects — Petra Kohler',
-  description: 'Projects by Petra Kohler — client projects she led, articles and studies.',
+  description: 'Projects by Petra Kohler: the relaunch of stadt.winterthur.ch, AI-assisted editing with Superblökkli, Optibrick, articles and studies.',
+  path: '/projects',
 })
 </script>
 

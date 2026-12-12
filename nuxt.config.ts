@@ -11,6 +11,8 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css'],
+  // GitHub Pages serves /projects/ (with slash); link there directly instead of via a 301 redirect
+  experimental: { defaults: { nuxtLink: { trailingSlash: 'append' } } },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: { include: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText', 'lenis'] },
@@ -18,10 +20,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Petra Kohler — Product Owner & Software Developer',
+      title: 'Petra Kohler — Product Owner & Project Lead in Zurich',
       meta: [
         { name: 'description', content: 'Petra Kohler leads and builds software projects in Zurich — Product Ownership, Project Leadership, Development and Design.' },
-        { name: 'keywords', content: 'Petra Kohler Zürich Product Owner Project Lead Scrum Master Software Developer Web Development Design Agile FHNW' },
+        { name: 'author', content: 'Petra Kohler' },
+        { name: 'theme-color', content: '#20241a' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico' },

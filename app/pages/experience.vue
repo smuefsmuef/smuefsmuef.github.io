@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
+usePageSeo({
   title: 'Experience — Petra Kohler',
-  description: 'Product Ownership, Project Leadership and Development roles — Petra Kohler\'s full work experience timeline.',
+  description: 'Petra Kohler\'s career: Product Owner at Liip, project lead and developer at Brickwork Ventures, certifications (HERMES, Scrum Master) and skills.',
+  path: '/experience',
 })
 </script>
 

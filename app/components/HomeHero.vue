@@ -13,10 +13,10 @@ onMounted(async () => {
   await document.fonts.ready
   const { gsap } = $motion
   ctx = gsap.context(() => {
-    gsap.from('.hero-photo', { clipPath: 'inset(30% 25% 30% 25%)', scale: 1.25, duration: 1.8, ease: 'expo.inOut' })
+    gsap.from('.hero-bg', { scale: 1.15, duration: 2.2, ease: 'expo.out' })
     gsap.from('.hero-name', { yPercent: 40, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', delay: 0.6 })
     gsap.from('.hero-label, .hero-ctas', { y: 30, opacity: 0, stagger: 0.12, duration: 1.1, ease: 'expo.out', delay: 1.1 })
-    gsap.to('.hero-photo', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: root.value, start: 'top top', end: 'bottom top', scrub: true } })
+    gsap.to('.hero-bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: root.value, start: 'top top', end: 'bottom top', scrub: true } })
   }, root.value)
 })
 
@@ -25,7 +25,10 @@ onBeforeUnmount(() => ctx?.revert())
 
 <template>
   <header ref="root" class="hero relative h-svh min-h-[600px] overflow-hidden bg-[#262a1e] text-[#f6f3ef]">
-    <div class="hero-photo absolute inset-0" aria-hidden="true" />
+    <div class="hero-bg absolute inset-0" aria-hidden="true">
+      <HeroFog />
+      <div class="hero-veil absolute inset-0" />
+    </div>
     <div class="absolute inset-x-6 bottom-[8vh] z-10 sm:inset-x-10">
       <p class="hero-label label !text-[#d6d3c4]">Product Owner · Project Lead · Zurich</p>
       <h1 class="hero-name disp my-4 text-[clamp(4.6rem,14vw,15rem)]">Petra Kohler</h1>
@@ -38,23 +41,8 @@ onBeforeUnmount(() => ctx?.revert())
 </template>
 
 <style scoped>
-/* Stone photo, toned down into an olive-slate duotone so the name stays readable */
-.hero-photo {
-  background: #262a1e url('/images/hero-stones.jpg') center / cover;
-  filter: grayscale(1) contrast(1.05) brightness(0.9);
-}
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(38, 42, 30, 0.84);
-  mix-blend-mode: multiply;
-}
-.hero-photo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgba(23, 26, 20, 0.85) 0%, rgba(23, 26, 20, 0.35) 70%);
+/* Darker on the left so the name stays readable on top of the fog */
+.hero-veil {
+  background: linear-gradient(90deg, rgba(23, 26, 20, 0.55) 0%, rgba(23, 26, 20, 0) 65%);
 }
 </style>

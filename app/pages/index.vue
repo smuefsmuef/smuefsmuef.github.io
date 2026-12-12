@@ -1,9 +1,30 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Petra Kohler — Product Owner',
-  description: 'Petra Kohler leads and builds software projects in Zurich — Product Ownership, Project Leadership, Development and Design.',
+usePageSeo({
+  title: 'Petra Kohler — Product Owner & Project Lead in Zurich',
+  description: 'Petra Kohler is a Product Owner and Project Lead in Zurich: open-source Drupal relaunches, AI in editorial work, agile teams and hands-on development.',
+  path: '/',
 })
-useHead({ link: [{ rel: 'preload', as: 'image', href: '/images/hero-stones.jpg' }] })
+
+// Structured data: tells search engines who this site is about
+const { social, skills } = useAppConfig()
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Petra Kohler',
+      url: SITE_URL,
+      image: OG_IMAGE,
+      jobTitle: 'Product Owner',
+      worksFor: { '@type': 'Organization', name: 'Liip', url: 'https://www.liip.ch' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'FHNW University of Applied Sciences and Arts Northwestern Switzerland' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Zurich', addressCountry: 'CH' },
+      knowsAbout: skills,
+      sameAs: [social.linkedin, social.github],
+    }),
+  }],
+})
 </script>
 
 <template>
