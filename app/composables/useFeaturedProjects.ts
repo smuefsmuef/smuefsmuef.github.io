@@ -18,6 +18,7 @@ export async function useFeaturedProjects() {
     const writingItems = (publications.value ?? []).map((pub) => ({
       id: pub.id,
       title: pub.title,
+      titleLang: pub.titleLang,
       image: pub.image,
       description: pub.description ?? pub.venue,
       tools: pub.type === 'blogpost' ? 'Blog Post' : 'Publication',

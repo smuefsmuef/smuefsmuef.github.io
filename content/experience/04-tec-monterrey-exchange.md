@@ -2,7 +2,7 @@
 role: "Exchange Semester"
 organization: "Tecnológico de Monterrey, Guadalajara"
 categories: [pm]
-dateStart: "2023-08"
+dateStart: "2023-07"
 dateEnd: "2024-01"
 secondary: true
 tag: "Exchange semester"

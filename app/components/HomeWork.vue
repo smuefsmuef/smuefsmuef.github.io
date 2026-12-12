@@ -58,15 +58,16 @@ onBeforeUnmount(() => ctx?.revert())
         :data-cursor="item.link ? 'View' : undefined"
       >
         <div class="card-img aspect-[16/10] overflow-hidden rounded-[3px] bg-[var(--color-tag)]">
-          <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy" class="h-full w-full object-cover">
+          <img v-if="item.image" :src="item.image" alt="" loading="lazy" class="h-full w-full object-cover">
           <div v-else class="flex h-full w-full flex-col justify-between bg-[var(--color-accent)] p-[5%] text-[var(--color-on-accent)]">
             <span class="label !text-[var(--color-on-accent)]">{{ item.venue ? `${item.tools} · ${item.venue}` : item.label }}</span>
-            <span class="disp text-[clamp(2rem,5vw,4.5rem)]">{{ item.title }}</span>
+            <span class="disp text-[clamp(2rem,5vw,4.5rem)]" aria-hidden="true">{{ item.title }}</span>
           </div>
         </div>
         <span class="label mt-4 block">{{ item.label }}</span>
-        <h3 class="disp mt-3 text-[clamp(1.6rem,3vw,2.6rem)] transition-colors group-hover:text-[var(--color-brand-teal)]">{{ item.title }}</h3>
+        <h3 class="disp mt-3 text-[clamp(1.6rem,3vw,2.6rem)] transition-colors group-hover:text-[var(--color-brand-teal)]" :lang="item.titleLang">{{ item.title }}</h3>
         <p class="mt-1.5 max-w-[50ch] leading-normal text-[var(--color-ink-muted)]">{{ item.description }}</p>
+        <span v-if="item.link" class="sr-only"> (opens in new tab)</span>
       </component>
     </div>
   </section>

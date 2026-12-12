@@ -17,6 +17,7 @@ const allItems = computed(() => {
   const writingItems = sortedPublications.map((pub) => ({
     id: pub.id,
     title: pub.title,
+    titleLang: pub.titleLang,
     image: pub.image,
     description: pub.description ?? pub.venue ?? '',
     tools: pub.type === 'blogpost' ? 'Blog Post' : 'Publication',
@@ -36,6 +37,7 @@ const allItems = computed(() => {
   return [...professional, ...otherProjects, ...otherPublications].map((item) => ({
     id: item.id,
     title: item.title,
+    titleLang: 'titleLang' in item ? item.titleLang : undefined,
     image: item.image,
     link: item.link,
     categories: item.categories,
@@ -115,7 +117,8 @@ onBeforeUnmount(() => ctx?.revert())
     </div>
 
     <!-- Highlights -->
-    <section v-if="highlights.length" aria-label="Highlights" class="grid gap-x-[4vw] gap-y-16 pt-12 sm:grid-cols-2">
+    <section v-if="highlights.length" aria-labelledby="highlights-heading" class="grid gap-x-[4vw] gap-y-16 pt-12 sm:grid-cols-2">
+      <h2 id="highlights-heading" class="sr-only">Highlights</h2>
       <ProjectCard
         v-for="(item, i) in highlights"
         :key="item.id"

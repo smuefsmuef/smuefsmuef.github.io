@@ -22,7 +22,7 @@ const links = [
             rel="noopener noreferrer"
             class="border-b border-[var(--color-accent)] pb-1 transition hover:text-[var(--color-brand-teal)]"
             data-cursor="Open"
-          >{{ link.label }} ↗</a>
+          >{{ link.label }} <span aria-hidden="true">↗</span><span v-if="!link.href.startsWith('mailto:')" class="sr-only"> (opens in new tab)</span></a>
         </li>
       </ul>
     </div>

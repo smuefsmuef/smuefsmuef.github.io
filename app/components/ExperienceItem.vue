@@ -46,7 +46,7 @@ const duration = computed(() => formatDuration(props.item.dateStart, props.item.
       <p v-if="item.secondary" class="label mb-2">({{ item.tag ?? 'Alongside' }})</p>
       <h3 class="disp text-[clamp(1.8rem,3.6vw,3.2rem)]">{{ item.role }}</h3>
       <p class="label mt-2">
-        <a v-if="item.link" :href="item.link" target="_blank" rel="noopener noreferrer" class="underline-fade hover:!text-[var(--color-ink)]" data-cursor="Visit">{{ item.organization }} ↗</a>
+        <a v-if="item.link" :href="item.link" target="_blank" rel="noopener noreferrer" class="underline-fade hover:!text-[var(--color-ink)]" data-cursor="Visit">{{ item.organization }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
         <span v-else>{{ item.organization }}</span>
       </p>
 
@@ -66,7 +66,7 @@ const duration = computed(() => formatDuration(props.item.dateStart, props.item.
         rel="noopener noreferrer"
         class="underline-fade mt-5 inline-block text-sm font-medium text-[var(--color-brand-teal)]"
         data-cursor="Read"
-      >{{ item.relatedLink.label }} ↗</a>
+      >{{ item.relatedLink.label }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
     </article>
   </li>
 </template>

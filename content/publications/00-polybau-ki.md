@@ -1,4 +1,5 @@
 ---
+titleLang: de
 title: "Polybau gestaltet die Zukunft mit KI"
 venue: "Liip Blog"
 date: "2025"

@@ -1,4 +1,5 @@
 ---
+titleLang: de
 title: "KI-gestützte Redaktion mit Superblökkli"
 venue: "Liip Blog"
 date: "2026-12-07"

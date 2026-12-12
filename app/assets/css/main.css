@@ -114,7 +114,8 @@ body {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 .btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--color-accent) 85%, white); }
-.btn:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+/* Keyboard focus: one clear olive ring everywhere (contrast ≥ 3:1 in light and dark) */
+:focus-visible { outline: 2px solid var(--color-brand-teal); outline-offset: 3px; border-radius: 2px; }
 .btn-ghost {
   display: inline-flex;
   align-items: center;

@@ -43,6 +43,7 @@ export default defineContentConfig({
         type: z.enum(['publication', 'blogpost']).default('publication'),
         date: z.string().optional(),
         org: z.string().optional(), // where the work was done, shown as a tag (e.g. Liip)
+        titleLang: z.string().optional(), // language of the title if not English, e.g. "de" (for screen readers)
         description: z.string().optional(),
         image: z.string().optional(),
         extraCategories: z.array(z.enum(['pm', 'dev', 'design'])).optional(),
